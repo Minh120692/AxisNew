@@ -209,3 +209,120 @@
   document.addEventListener('scroll', navmenuScrollspy);
 
 })();
+
+// Contact popup: robust handlers (null-checked & delegated click)
+(function() {
+  const contactBtn = document.getElementById("contactToggleBtn");
+  const contactPopup = document.getElementById("contactPopup");
+  const closePopup = document.getElementById("closePopup");
+
+  function openContactPopup() {
+    if (!contactPopup) return;
+    contactPopup.classList.add("active");
+    // focus first input for accessibility
+    const firstFocusable = contactPopup.querySelector('input[type="text"], input[type="email"], textarea, input:not([type])');
+    if (firstFocusable) firstFocusable.focus();
+  }
+
+  function closeContactPopup() {
+    if (!contactPopup) return;
+    contactPopup.classList.remove("active");
+  }
+
+  // Floating button (if present)
+  if (contactBtn) {
+    contactBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      openContactPopup();
+    });
+  }
+
+  // Delegated listener: open popup for any link with href="#contact"
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[href="#contact"]');
+    if (!link) return;
+    e.preventDefault();
+    openContactPopup();
+  });
+
+  // Close button
+  if (closePopup) {
+    closePopup.addEventListener('click', function(e) {
+      e.preventDefault();
+      closeContactPopup();
+    });
+  }
+
+  // Click outside content to close
+  if (contactPopup) {
+    contactPopup.addEventListener('click', function(e) {
+      if (e.target === contactPopup) {
+        closeContactPopup();
+      }
+    });
+  }
+
+})();
+まずはお気
+// Sync preferred date/time from AM/PM controls into the hidden datetime field
+(function() {
+  const preferredDate = document.getElementById('preferredDate');
+  const preferredHour = document.getElementById('preferredHour');
+  const preferredMinute = document.getElementById('preferredMinute');
+  const preferredPeriod = document.getElementById('preferredPeriod');
+  const preferredDatetimeHidden = document.getElementById('preferredDatetime');
+
+  function updatePreferredDatetime() {
+    if (!preferredDatetimeHidden || !preferredDate || !preferredHour || !preferredMinute || !preferredPeriod) return;
+
+    const dateValue = preferredDate.value;
+    const hourValue = preferredHour.value;
+    const minuteValue = preferredMinute.value;
+    const periodValue = preferredPeriod.value;
+
+    if (!dateValue || !hourValue || !minuteValue || !periodValue) {
+      preferredDatetimeHidden.value = '';
+      return;
+    }
+
+    let hour24 = parseInt(hourValue, 10);
+    if (periodValue === 'PM' && hour24 < 12) {
+      hour24 += 12;
+    } else if (periodValue === 'AM' && hour24 === 12) {
+      hour24 = 0;
+    }
+
+    preferredDatetimeHidden.value = `${dateValue}T${String(hour24).padStart(2, '0')}:${minuteValue}`;
+  }
+
+  [preferredDate, preferredHour, preferredMinute, preferredPeriod].forEach((field) => {
+    if (field) {
+      field.addEventListener('input', updatePreferredDatetime);
+    }
+  });
+})();
+
+// Toggle active background on team members when clicked (adds keyboard support)
+(function() {
+  const teamMembers = document.querySelectorAll('.team-member');
+  if (!teamMembers || teamMembers.length === 0) return;
+
+  teamMembers.forEach(member => {
+    // make focusable for keyboard users
+    if (!member.hasAttribute('tabindex')) member.setAttribute('tabindex', '0');
+
+    member.addEventListener('click', function(e) {
+      // ignore clicks on links inside the card
+      if (e.target.closest('a')) return;
+      this.classList.toggle('is-active');
+    });
+
+    member.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.classList.toggle('is-active');
+      }
+    });
+  });
+
+})();

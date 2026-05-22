@@ -27,6 +27,8 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=Kosugi+Maru&family=M+PLUS+1p:wght@300;400;500;700&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Shippori+Mincho:wght@400;700&family=Sawarabi+Mincho&family=Zen+Maru+Gothic&family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+
   <!-- =======================================================
   * Template Name: Axis
   * Template URL: https://bootstrapmade.com/axis-bootstrap-corporate-template/
@@ -34,6 +36,133 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+
+  <style>
+    :root{
+      --body-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --heading-font: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --rounded-font: "Kosugi Maru", "Noto Sans JP", "Meiryo", sans-serif;
+
+      /* New font variables (additional Japanese options) */
+      --mplus-font: "M PLUS 1p", "Noto Sans JP", sans-serif;
+      --mplus-rounded-font: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+      --shippori-font: "Shippori Mincho", "Noto Serif JP", serif;
+      --sawarabi-font: "Sawarabi Mincho", "Noto Serif JP", serif;
+      --zen-marugothic-font: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      --zen-kaku-font: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+
+      --ui-font: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      --hiragino-font: "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro", "Noto Sans JP", sans-serif;
+      --meiryo-font: "Meiryo", "Yu Gothic", "Noto Sans JP", sans-serif;
+      --mono-font: "SFMono-Regular", "Noto Sans Mono", Menlo, Monaco, "Courier New", monospace;
+      --condensed-font: "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+
+      /* Section background logo - set path here (change if needed) */
+      --section-logo-url: url("assets/img/logo.jpg");
+    }
+
+    /* Default page font (sans) */
+    body {
+      font-family: var(--body-font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Headings (serif) */
+    h1,h2,h3,h4,h5,h6, .sitename, .logo h1 {
+      font-family: var(--heading-font);
+    }
+
+    /* Rounded style for buttons/badges when desired */
+    .rounded-jp {
+      font-family: var(--rounded-font);
+    }
+
+    /* Utility classes to switch fonts on elements */
+    .font-sans { font-family: var(--body-font) !important; }
+    .font-serif { font-family: var(--heading-font) !important; }
+    .font-rounded { font-family: var(--rounded-font) !important; }
+
+    /* New utility classes for additional Japanese fonts */
+    .font-mplus { font-family: var(--mplus-font) !important; }
+    .font-mplus-rounded { font-family: var(--mplus-rounded-font) !important; }
+    .font-shippori { font-family: var(--shippori-font) !important; }
+    .font-sawarabi { font-family: var(--sawarabi-font) !important; }
+    .font-zen-marugothic { font-family: var(--zen-marugothic-font) !important; }
+    .font-zen-kaku { font-family: var(--zen-kaku-font) !important; }
+
+    .font-ui       { font-family: var(--ui-font) !important; }        /* clear UI text */
+    .font-hiragino { font-family: var(--hiragino-font) !important; }  /* Hiragino-heavy stack */
+    .font-meiryo   { font-family: var(--meiryo-font) !important; }    /* Windows/Japanese-friendly */
+    .font-condensed{ font-family: var(--condensed-font) !important; letter-spacing: -0.02em; } /* compact headings */
+    .font-mono     { font-family: var(--mono-font) !important; font-size: 0.95em; } /* code / price tables */
+
+    /* Ensure form controls and UI use readable font */
+    button, input, textarea, select {
+      font-family: var(--body-font);
+    }
+
+    /* ==========================================================
+       New styles to add a faint logo background behind each .section
+       - Uses a centered pseudo-element with fixed size so it won't be cut
+       - Responsive adjustments for smaller screens
+       ========================================================== */
+    .section {
+      position: relative; /* create stacking context for the pseudo-element */
+      overflow: visible;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 350px; /* fixed visual size, adjust as needed */
+      height: 350px;
+      background-image: var(--section-logo-url);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      opacity: 0.06; /* faint */
+      filter: saturate(0%) blur(0px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Smaller on narrow screens */
+    @media (max-width: 992px) {
+      .section::before {
+        width: 160px;
+        height: 160px;
+        opacity: 0.05;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section::before {
+        width: 110px;
+        height: 110px;
+        opacity: 0.045;
+      }
+    }
+
+    /* Ensure visible content sits above the background logo */
+    .section > .container,
+    .section .container,
+    .section .content,
+    .section .hero-content,
+    .section .project-details,
+    .section .image-wrapper,
+    .section .director-content,
+    .section .form-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    
+
+  </style>
 </head>
 
 <body class="index-page">
@@ -41,38 +170,63 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
-      <a href="index-en.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">Axis</h1>
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo-removebg-preview.png" alt="Axis logo" class="logo-img">
+        <!-- <h1 class="sitename">Axis</h1> -->
       </a>
 
       <nav id="navmenu" class="navmenu">
+        <!-- <ul>
+          <li><a href="#hero" class="active">ホーム</a></li>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#services">サービス</a></li>
+          <li><a href="#portfolio">ポートフォリオ</a></li>
+          <li><a href="#team">チーム</a></li>
+          <li class="dropdown"><a href="#"><span>ドロップダウン</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">ドロップダウン 1</a></li>
+              <li class="dropdown"><a href="#"><span>深いドロップダウン</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">深いドロップダウン 1</a></li>
+                  <li><a href="#">深いドロップダウン 2</a></li>
+                  <li><a href="#">深いドロップダウン 3</a></li>
+                  <li><a href="#">深いドロップダウン 4</a></li>
+                  <li><a href="#">深いドロップダウン 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">ドロップダウン 2</a></li>
+              <li><a href="#">ドロップダウン 3</a></li>
+              <li><a href="#">ドロップダウン 4</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact">連絡先</a></li>
+          <li><a href="index-en.html" class="lang-switch">English</a></li>
+        </ul> -->
         <ul>
           <li><a href="#hero" class="active">Home</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#team">Team</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <!-- <li class="dropdown"><a href="#"><span>ドロップダウン</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <li><a href="#">ドロップダウン 1</a></li>
+              <li class="dropdown"><a href="#"><span>深いドロップダウン</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
                 <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
+                  <li><a href="#">深いドロップダウン 1</a></li>
+                  <li><a href="#">深いドロップダウン 2</a></li>
+                  <li><a href="#">深いドロップダウン 3</a></li>
+                  <li><a href="#">深いドロップダウン 4</a></li>
+                  <li><a href="#">深いドロップダウン 5</a></li>
                 </ul>
               </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
+              <li><a href="#">ドロップダウン 2</a></li>
+              <li><a href="#">ドロップダウン 3</a></li>
+              <li><a href="#">ドロップダウン 4</a></li>
             </ul>
-          </li>
+          </li> -->
           <li><a href="#contact">Contact</a></li>
-          <li><a href="index.html" class="lang-switch">JAPANESE</a></li>
+          <li><a href="index.html" class="lang-switch">Japanese</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -90,41 +244,41 @@
         <div class="row align-items-center">
           <div class="col-lg-6">
             <div class="hero-content">
-              <h1 data-aos="fade-up" data-aos-delay="200">Turn Your Business Vision Into Reality</h1>
-              <p data-aos="fade-up" data-aos-delay="300">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+              <h1 data-aos="fade-up" data-aos-delay="200">Communicate in Japanese. Operate overseas. Deliver measurable results.</h1>
+              <p data-aos="fade-up" data-aos-delay="300">We combine Japanese-capable Vietnamese professionals with AI to balance accuracy and speed. We offer flexible, scalable BPO services to support small businesses and startups.</p>
               <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
-                <a href="#about" class="btn-primary">Get Started Now</a>
-                <a href="#https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn-secondary glightbox">
+                <a href="#about" class="btn-primary">Consult first</a>
+                <!-- <a href="#https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn-secondary glightbox">
                   <i class="bi bi-play-circle"></i>
-                  Watch Demo
-                </a>
+                  View service materials (optional)
+                </a> -->
               </div>
-              <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+              <!-- <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
                 <div class="stat-item">
                   <div class="stat-number">500+</div>
-                  <div class="stat-label">Success Stories</div>
+                  <div class="stat-label">成功事例</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-number">98%</div>
-                  <div class="stat-label">Client Satisfaction</div>
+                  <div class="stat-label">顧客満足度</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-number">10+</div>
-                  <div class="stat-label">Years Experience</div>
+                  <div class="stat-label">経験年数</div>
                 </div>
-              </div>
+              </div> -->
             </div>
           </div>
 
           <div class="col-lg-6">
             <div class="hero-image" data-aos="fade-left" data-aos-delay="300">
-              <img src="assets/img/about/minh.avif" alt="Business Success" class="img-fluid">
+              <img src="assets/img/about/hahoangmedia-39 (1).jpg" alt="Business Success" class="img-fluid">
               <div class="floating-card" data-aos="zoom-in" data-aos-delay="600">
                 <div class="card-icon">
                   <i class="bi bi-graph-up-arrow"></i>
                 </div>
                 <div class="card-content">
-                  <h5>Revenue Growth</h5>
+                  <h5>Revenue growth</h5>
                   <div class="growth-percentage">+45%</div>
                 </div>
               </div>
@@ -146,31 +300,31 @@
         <div class="row align-items-center">
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
             <div class="content">
-              <h2>Crafting Excellence Through Innovation and Dedication</h2>
-              <p class="lead">We are passionate professionals committed to delivering exceptional results that exceed expectations and drive meaningful transformation.</p>
+              <h2>Creating outstanding results through innovation and dedication.</h2>
+              <p class="lead">We are a team of professionals passionate about delivering results that exceed expectations and driving meaningful transformation.</p>
 
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Based in Japan and Vietnam, we provide BPO services that combine Japanese-capable Vietnamese talent with the latest AI technology. Our mission is to convert the operational "busywork" that companies face into tangible, reliable results.</p>
 
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <p>More than simple outsourcing, we optimize the balance of speed, quality, and cost to accelerate your growth as an integrated extension of your team. We remove the barriers to using overseas resources and enable smooth collaboration with the same ease as domestic teams.</p>
 
-              <div class="stats-row">
+              <!-- <div class="stats-row">
                 <div class="stat-item">
                   <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1"></div>
-                  <div class="stat-label">Years Experience</div>
+                  <div class="stat-label">経験年数</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="850" data-purecounter-duration="1"></div>
-                  <div class="stat-label">Completed Projects</div>
+                  <div class="stat-label">完了したプロジェクト</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="240" data-purecounter-duration="1"></div>
-                  <div class="stat-label">Satisfied Clients</div>
+                  <div class="stat-label">満足したクライアント</div>
                 </div>
-              </div>
+              </div> -->
               
 
               <div class="cta-section">
-                <a href="#" team="" class="btn-outline">Meet Our Team</a>
+                <a href="#team" team="" class="btn-outline">Meet the Team</a>
               </div>
             </div>
           </div>
@@ -184,8 +338,8 @@
                     <i class="bi bi-award"></i>
                   </div>
                   <div class="text">
-                    <h4>Awards</h4>
-                    <p>Industry Excellence Recognized</p>
+                    <h4>Award history</h4>
+                    <p>Recognized for its excellence in the industry.</p>
                   </div>
                 </div>
               </div>
@@ -198,29 +352,7 @@
     </section><!-- /About Section -->
 
     <!-- Director Section -->
-    <section id="director" class="director section">
-      <div class="container" data-aos="fade-up">
-        <div class="row align-items-center">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-            <div class="director-content">
-              <span class="subtitle">About Us</span>
-              <h2>Our Executive Director</h2>
-              <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
-              <div class="director-info mt-4">
-                <h4>Michael Chen</h4>
-                <p class="text-muted">Chief Technology Officer (CTO)</p>
-                <p>As an experienced leader, he guides the organization in pursuit of innovation and excellence. He realizes transformational solutions at the intersection of technology and business.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-            <div class="director-image">
-              <img src="assets/img/person/person-m-12.webp" alt="Director Profile" class="img-fluid rounded">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section><!-- /Director Section -->
+    
 
     <!-- Services Section -->
     <section id="services" class="services section">
@@ -229,7 +361,7 @@
       <div class="container section-title" data-aos="fade-up">
         <span class="subtitle">Services</span>
         <h2>What We Offer</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <p>From routine daily tasks to specialized assignments, we provide tailored solutions to meet your needs. By combining Japanese-speaking Vietnamese professionals with AI, we deliver both precision and speed to support your company's DX and growth.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -241,11 +373,13 @@
               <div class="service-icon">
                 <i class="bi bi-graph-up-arrow"></i>
               </div>
-              <h3>Strategic Consulting</h3>
-              <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>BPO Service</h3>
+                <p>We support a wide range of daily operations including data entry, customer management, list maintenance, and email handling. We significantly reduce your workload so your team can focus on core activities.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -254,11 +388,13 @@
               <div class="service-icon">
                 <i class="bi bi-palette"></i>
               </div>
-              <h3>Brand Development</h3>
-              <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>Sales Support</h3>
+                <p>From creating highly targeted prospect lists to appointment setting and email marketing, we streamline sales activities. We help build systems that directly drive conversions and improve close rates.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -267,11 +403,13 @@
               <div class="service-icon">
                 <i class="bi bi-code-slash"></i>
               </div>
-              <h3>Digital Solutions</h3>
-              <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris vitae congue nulla. Proin eget tortor risus vestibulum.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>AI Utilization Support</h3>
+                <p>We assist with AI tool adoption and business automation to accelerate your digital transformation. We design optimal roles for humans and AI to maximize productivity and create efficient workflows.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -280,11 +418,13 @@
               <div class="service-icon">
                 <i class="bi bi-megaphone"></i>
               </div>
-              <h3>Marketing Strategy</h3>
-              <p>Vivamus magna justo lacinia eget consectetur sed convallis at tellus. Cras ultricies ligula sed magna dictum porta.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>Recruitment Support</h3>
+                <p>We handle recruitment back-office work end-to-end, from candidate sourcing and screening to interview scheduling. By offloading administrative tasks, we speed up and improve the quality of your hiring process.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -293,11 +433,13 @@
               <div class="service-icon">
                 <i class="bi bi-people"></i>
               </div>
-              <h3>Team Building</h3>
-              <p>Donec rutrum congue leo eget malesuada. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>Team Building</h3>
+                <p>Leverage Japanese-capable Vietnamese talent to build your "extended team." Start small with a single member or a few hours and scale up flexibly as your company grows.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -306,11 +448,13 @@
               <div class="service-icon">
                 <i class="bi bi-bar-chart"></i>
               </div>
-              <h3>Data Analytics</h3>
-              <p>Nulla porttitor accumsan tincidunt. Mauris blandit aliquet elit eget tincidunt nibh pulvinar a. Sed porttitor lectus nibh.</p>
-              <a href="service-details.html" class="service-link">
-                Learn More <i class="bi bi-arrow-right"></i>
-              </a>
+              <div>
+                <h3>Data Analysis and Organization</h3>
+                <p>Combining AI tools with human judgment, we efficiently perform large-scale data entry, list preparation, and information structuring. We provide accurate data foundations that support fast, informed decision-making.</p>
+              </div>
+              <!-- <a href="service-details.html" class="service-link">
+                詳細を見る <i class="bi bi-arrow-right"></i>
+              </a> -->
             </div>
           </div><!-- End Service Item -->
 
@@ -327,7 +471,7 @@
       <div class="container section-title" data-aos="fade-up">
         <span class="subtitle">Why Choose Us</span>
         <h2>Why Choose Us</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <p>We are chosen as a partner not just for cost savings but because we blend Japanese-quality communication with cutting-edge technology to create an "advantageous back office" for your business.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -335,13 +479,13 @@
         <div class="row">
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
             <div class="content">
-              <h2>Why Partner With Us</h2>
-              <p>We deliver exceptional results through proven expertise, cutting-edge innovation, and unwavering commitment to your success. Our comprehensive approach ensures sustainable growth and competitive advantage.</p>
+              <h2>Why Partner with Us</h2>
+              <p>Based on the materials you provided, we have summarized our main strengths.</p>
             </div>
           </div>
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div class="image-wrapper">
-              <img src="assets/img/about/about-8.webp" alt="Professional team collaboration" class="img-fluid">
+              <img src="assets/img/about/hahoangmedia-31 (1).jpg" alt="Professional team collaboration" class="img-fluid">
             </div>
           </div>
         </div>
@@ -355,8 +499,8 @@
                   <i class="bi bi-lightbulb"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Innovation Leadership</h3>
-                  <p>We stay ahead of industry trends, implementing cutting-edge technologies and methodologies that drive transformational results for your business growth.</p>
+                  <h3>Highly efficient operations using AI</h3>
+                  <p>By combining AI tools with human judgment, we deliver both speed and accuracy. From simple tasks to complex operations, we design the optimal workflow.</p>
                 </div>
               </div>
             </div><!-- End Feature Item -->
@@ -367,8 +511,8 @@
                   <i class="bi bi-award"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Proven Expertise</h3>
-                  <p>Our team brings decades of combined experience across multiple industries, ensuring strategic insights and tactical execution that delivers measurable outcomes.</p>
+                  <h3>Vietnamese staff who can speak Japanese</h3>
+                  <p>Our staff are able to communicate in Japanese and perform tasks accurately and courteously. They understand cultural nuance, providing reliable, comfortable collaboration.</p>
                 </div>
               </div>
             </div><!-- End Feature Item -->
@@ -379,8 +523,8 @@
                   <i class="bi bi-headset"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>24/7 Dedicated Support</h3>
-                  <p>Round-the-clock availability with personalized attention from dedicated account managers who understand your unique challenges and objectives.</p>
+                  <h3>Eliminating the hurdles to utilizing overseas resources</h3>
+                  <p>We handle all the management and coordination, allowing you to use overseas resources with the same ease as domestic teams.</p>
                 </div>
               </div>
             </div><!-- End Feature Item -->
@@ -391,8 +535,8 @@
                   <i class="bi bi-graph-up-arrow"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Cost Efficiency</h3>
-                  <p>Streamlined processes and intelligent resource allocation reduce overhead while maximizing ROI, delivering premium results within your budget parameters.</p>
+                  <h3>The flexibility to start small and expand greatly</h3>
+                  <p>Start from a single person or a few hours and scale up as needed. We adapt flexibly to your company's growth phase.</p>
                 </div>
               </div>
             </div><!-- End Feature Item -->
@@ -405,24 +549,24 @@
     </section><!-- /Why Us Section -->
 
     <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section">
+    <section id="portfolio" class="portfolio section light-background">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <span class="subtitle">Portfolio</span>
-        <h2>Check Our Portfolio</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <h2>Explore Our Portfolio</h2>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
-            <li data-filter="*" class="filter-active">All Works</li>
-            <li data-filter=".filter-design">Digital Design</li>
-            <li data-filter=".filter-development">Development</li>
-            <li data-filter=".filter-strategy">Strategy</li>
-            <li data-filter=".filter-consulting">Consulting</li>
+            <li data-filter="*" class="filter-active">All Projects</li>
+            <li data-filter=".filter-design">BPO Services</li>
+            <li data-filter=".filter-development">Sales Support</li>
+            <li data-filter=".filter-strategy">AI Utilization Support</li>
+            <li data-filter=".filter-consulting">Recruitment Support</li>
+            <li data-filter=".filter-service">Customer Support</li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-5 isotope-container" data-aos="fade-up" data-aos-delay="300">
@@ -432,10 +576,10 @@
                 <div class="row g-4">
                   <div class="col-md-6">
                     <div class="project-visual">
-                      <img src="assets/img/portfolio/portfolio-1.webp" alt="Enterprise Digital Platform" class="img-fluid" loading="lazy">
+                      <img src="assets/img/about/bpo_la_gi_5_fd76541119.jpg" alt="Enterprise Digital Platform" class="img-fluid" loading="lazy">
                       <div class="project-overlay">
                         <div class="overlay-content">
-                          <a href="assets/img/portfolio/portfolio-1.webp" class="view-project glightbox" aria-label="View project image">
+                          <a href="assets/img/about/bpo_la_gi_5_fd76541119.jpg" class="view-project glightbox" aria-label="View project image">
                             <i class="bi bi-eye"></i>
                           </a>
                           <a href="#" class="project-link" aria-label="View project details">
@@ -448,19 +592,16 @@
                   <div class="col-md-6">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Digital Design</span>
-                        <time class="project-year">2024</time>
-                      </div>
-                      <h3 class="project-title">Enterprise Digital Platform</h3>
-                      <p class="project-description">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam.</p>
-                      <div class="project-meta">
-                        <span class="client-name">Fortune 500 Company</span>
-                        <div class="project-scope">
-                          <span class="scope-item">UX Design</span>
-                          <span class="scope-item">Development</span>
-                          <span class="scope-item">Strategy</span>
+                        <div>
+                          <h4 class="fw-bold">BPO Service</h4>
                         </div>
+                        <!-- <div class="project-header-text">
+                          <span class="project-category">BPO Services</span>
+                          <time class="project-year">2024</time>
+                        </div> -->
                       </div>
+                      <p class="project-description">We provide comprehensive support for daily tasks such as data entry, customer management, list organization, and email correspondence. This reduces workload and creates an environment where you can focus on core tasks.</p>
+                      
                     </div>
                   </div>
                 </div>
@@ -472,10 +613,10 @@
                 <div class="row g-4">
                   <div class="col-md-6 order-md-2">
                     <div class="project-visual">
-                      <img src="assets/img/portfolio/portfolio-3.webp" alt="SaaS Product Suite" class="img-fluid" loading="lazy">
+                      <img src="assets/img/about/kdoanh.png" alt="SaaS Product Suite" class="img-fluid" loading="lazy">
                       <div class="project-overlay">
                         <div class="overlay-content">
-                          <a href="assets/img/portfolio/portfolio-3.webp" class="view-project glightbox" aria-label="View project image">
+                          <a href="assets/img/about/kdoanh.png" class="view-project glightbox" aria-label="View project image">
                             <i class="bi bi-eye"></i>
                           </a>
                           <a href="#" class="project-link" aria-label="View project details">
@@ -488,19 +629,16 @@
                   <div class="col-md-6 order-md-1">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Development</span>
-                        <time class="project-year">2024</time>
-                      </div>
-                      <h3 class="project-title">SaaS Product Suite</h3>
-                      <p class="project-description">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p>
-                      <div class="project-meta">
-                        <span class="client-name">Tech Startup</span>
-                        <div class="project-scope">
-                          <span class="scope-item">Full Stack</span>
-                          <span class="scope-item">Cloud Architecture</span>
-                          <span class="scope-item">DevOps</span>
+                        <div>
+                          <h4 class="fw-bold">Sales Support</h4>
                         </div>
+                        <!-- <div class="project-header-text">
+                          <span class="project-category">Sales Support</span>
+                          <time class="project-year">2024</time>
+                        </div> -->
                       </div>
+                      <p class="project-description">We streamline sales activities, including creating prospect lists, scheduling appointments, and email marketing. We support the creation of systems that lead to results.</p>
+                    
                     </div>
                   </div>
                 </div>
@@ -512,10 +650,10 @@
                 <div class="row g-4">
                   <div class="col-md-6">
                     <div class="project-visual">
-                      <img src="assets/img/portfolio/portfolio-5.webp" alt="Brand Transformation" class="img-fluid" loading="lazy">
+                      <img src="assets/img/about/where-is-ai-used-1024x683.jpeg" alt="Brand Transformation" class="img-fluid" loading="lazy">
                       <div class="project-overlay">
                         <div class="overlay-content">
-                          <a href="assets/img/portfolio/portfolio-5.webp" class="view-project glightbox" aria-label="View project image">
+                          <a href="assets/img/about/where-is-ai-used-1024x683.jpeg" class="view-project glightbox" aria-label="View project image">
                             <i class="bi bi-eye"></i>
                           </a>
                           <a href="#" class="project-link" aria-label="View project details">
@@ -528,19 +666,16 @@
                   <div class="col-md-6">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Strategy</span>
-                        <time class="project-year">2023</time>
-                      </div>
-                      <h3 class="project-title">Brand Transformation</h3>
-                      <p class="project-description">Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                      <div class="project-meta">
-                        <span class="client-name">Global Corporation</span>
-                        <div class="project-scope">
-                          <span class="scope-item">Brand Strategy</span>
-                          <span class="scope-item">Visual Identity</span>
-                          <span class="scope-item">Guidelines</span>
+                        <div>
+                          <h4 class="fw-bold">AI Utilization Support</h4>
                         </div>
+                        <!-- <div class="project-header-text">
+                          <span class="project-category">AI Utilization Support</span>
+                          <time class="project-year">2023</time>
+                        </div> -->
                       </div>
+                      <p class="project-description">We support the implementation of AI tools, automate business processes, and organize data to drive digital transformation in companies. We design the optimal division of roles between humans and AI.</p>
+                      
                     </div>
                   </div>
                 </div>
@@ -548,6 +683,43 @@
             </div>
 
             <div class="col-lg-12 portfolio-item isotope-item filter-consulting">
+              <article class="portfolio-card">
+                <div class="row g-4">
+                  <div class="col-md-6 order-md-2">
+                    <div class="project-visual">
+                      <img src="assets/img/about/tuydung.jpg" alt="Digital Transformation" class="img-fluid" loading="lazy">
+                      <div class="project-overlay">
+                        <div class="overlay-content">
+                          <a href="assets/img/about/tuydung.jpg" class="view-project glightbox" aria-label="View project image">
+                            <i class="bi bi-eye"></i>
+                          </a>
+                          <a href="#" class="project-link" aria-label="View project details">
+                            <i class="bi bi-arrow-up-right"></i>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 order-md-1">
+                    <div class="project-details">
+                      <div class="project-header">
+                        <div>
+                          <h4 class="fw-bold">Recruitment Support</h4>
+                        </div>
+                        <!-- <div class="project-header-text">
+                          <span class="project-category">Recruitment Support</span>
+                          <time class="project-year">2024</time>
+                        </div> -->
+                      </div>
+                      <p class="project-description">We handle back-office tasks for recruitment, such as creating candidate lists, screening candidates, and scheduling interviews, accelerating your recruitment process.</p>
+                     
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- <div class="col-lg-12 portfolio-item isotope-item filter-service">
               <article class="portfolio-card">
                 <div class="row g-4">
                   <div class="col-md-6 order-md-2">
@@ -568,34 +740,26 @@
                   <div class="col-md-6 order-md-1">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Consulting</span>
-                        <time class="project-year">2024</time>
+                        <span class="project-category">カスタマーサポート</span>
+                        <time class="project-year">2026</time>
                       </div>
-                      <h3 class="project-title">Digital Transformation</h3>
-                      <p class="project-description">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                      <div class="project-meta">
-                        <span class="client-name">Healthcare Provider</span>
-                        <div class="project-scope">
-                          <span class="scope-item">Process Optimization</span>
-                          <span class="scope-item">Technical Audit</span>
-                          <span class="scope-item">Implementation</span>
-                        </div>
-                      </div>
+                      <p class="project-description">問い合わせ対応、FAQ整備、顧客データ管理など、顧客満足度向上につながる業務をサポートします。</p>
+                     
                     </div>
                   </div>
                 </div>
               </article>
-            </div>
+            </div> -->
 
-            <div class="col-lg-12 portfolio-item isotope-item filter-design">
+            <div class="col-lg-12 portfolio-item isotope-item filter-service">
               <article class="portfolio-card">
                 <div class="row g-4">
                   <div class="col-md-6">
                     <div class="project-visual">
-                      <img src="assets/img/portfolio/portfolio-2.webp" alt="E-commerce Experience" class="img-fluid" loading="lazy">
+                      <img src="assets/img/about/crm.jpg" alt="E-commerce Experience" class="img-fluid" loading="lazy">
                       <div class="project-overlay">
                         <div class="overlay-content">
-                          <a href="assets/img/portfolio/portfolio-2.webp" class="view-project glightbox" aria-label="View project image">
+                          <a href="assets/img/about/crm.jpg" class="view-project glightbox" aria-label="View project image">
                             <i class="bi bi-eye"></i>
                           </a>
                           <a href="#" class="project-link" aria-label="View project details">
@@ -608,26 +772,23 @@
                   <div class="col-md-6">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Digital Design</span>
-                        <time class="project-year">2024</time>
-                      </div>
-                      <h3 class="project-title">E-commerce Experience</h3>
-                      <p class="project-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint.</p>
-                      <div class="project-meta">
-                        <span class="client-name">Retail Brand</span>
-                        <div class="project-scope">
-                          <span class="scope-item">User Experience</span>
-                          <span class="scope-item">Interface Design</span>
-                          <span class="scope-item">Conversion Optimization</span>
+                        <div>
+                          <h4 class="fw-bold">Customer Support</h4>
                         </div>
+                        <!-- <div class="project-header-text">
+                          <span class="project-category">Customer Support</span>
+                          <time class="project-year">2026</time>
+                        </div> -->
                       </div>
+                      <p class="project-description">We support tasks that contribute to improving customer satisfaction, such as handling inquiries, developing FAQs, and managing customer data.</p>
+                      
                     </div>
                   </div>
                 </div>
               </article>
             </div>
 
-            <div class="col-lg-12 portfolio-item isotope-item filter-development">
+            <!-- <div class="col-lg-12 portfolio-item isotope-item filter-development">
               <article class="portfolio-card">
                 <div class="row g-4">
                   <div class="col-md-6 order-md-2">
@@ -648,24 +809,24 @@
                   <div class="col-md-6 order-md-1">
                     <div class="project-details">
                       <div class="project-header">
-                        <span class="project-category">Development</span>
+                        <span class="project-category">営業支援</span>
                         <time class="project-year">2023</time>
                       </div>
-                      <h3 class="project-title">Mobile Application</h3>
+                      <h3 class="project-title">モバイルアプリケーション</h3>
                       <p class="project-description">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute.</p>
                       <div class="project-meta">
-                        <span class="client-name">Financial Services</span>
+                        <span class="client-name">金融サービス</span>
                         <div class="project-scope">
-                          <span class="scope-item">iOS Development</span>
-                          <span class="scope-item">Android Development</span>
-                          <span class="scope-item">API Integration</span>
+                          <span class="scope-item">iOS開発</span>
+                          <span class="scope-item">Android開発</span>
+                          <span class="scope-item">API統合</span>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </article>
-            </div>
+            </div> -->
 
           </div><!-- End Portfolio Items Container -->
 
@@ -673,11 +834,11 @@
 
         <div class="portfolio-conclusion" data-aos="fade-up" data-aos-delay="400">
           <div class="conclusion-content">
-            <h4>Ready to Take Your Business to the Next Level?</h4>
-            <p>Let's discuss how to transform your digital presence and create meaningful results for your organization.</p>
+            <h4>Ready to take your business to the next level?</h4>
+            <p>Let's discuss how to transform your digital presence and generate meaningful outcomes for your organization.</p>
             <div class="conclusion-actions">
               <a href="#contact" class="primary-action">
-                Start a Conversation
+                Start the Conversation
                 <i class="bi bi-arrow-right"></i>
               </a>
               <a href="#portfolio" class="secondary-action">
@@ -698,22 +859,52 @@
       <div class="container section-title" data-aos="fade-up">
         <span class="subtitle">Team</span>
         <h2>Meet Our Team</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <p>Behind-the-scenes professionals who support business growth.
+        We operate from Japan and Vietnam to provide BPO services that streamline operations for small businesses and startups.
+        We create systems that "communicate in Japanese," "operate overseas," and "deliver results," supporting your challenges from the background.
+        </p>
       </div><!-- End Section Title -->
+      <section id="director" class="director section">
+        <div class="container" data-aos="fade-up">
+          <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+              <div class="director-content">
+                
+                <div class="director-info mt-4">
+                  <h4>Takahiko Nomoto</h4>
+                  <p class="text-muted">Takahiko Nomoto – Chief Technology Officer (CEO)</p>
+                  <p>An experienced leader who guides the organization in pursuing innovation and excellence. He delivers transformative solutions at the intersection of technology and business.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+              <div class="director-image">
+                <img src="assets/img/person/person-m-12.webp" alt="Director Profile" class="img-fluid rounded">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- /Director Section -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-5">
-
+          <div class="d-flex justify-content-center">
+            <div class="d-flex flex-column align-items-center">
+              <h3 class="fw-bold">Key member</h3>
+              <span>Key Members</span>
+            </div>
+          </div>
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="team-member">
+              
               <div class="member-img">
                 <img src="assets/img/person/person-f-8.webp" class="img-fluid" alt="Sarah Johnson" loading="lazy">
               </div>
               <div class="member-info">
-                <h4>Sarah Johnson</h4>
-                <span>Chief Executive Officer</span>
-                <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas vestibulum tortor quam.</p>
+                <h4>Nhat Minh</h4>
+                <span>Team Manager</span>
+                <p>As Team Manager, he leads the team's direction while promoting smooth communication and high-quality creative delivery. He combines flexible thinking with strong execution to maximize results.</p>
                 <div class="social">
                   <a href="#"><i class="bi bi-twitter-x"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
@@ -725,13 +916,14 @@
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
             <div class="team-member">
+              
               <div class="member-img">
                 <img src="assets/img/person/person-m-12.webp" class="img-fluid" alt="Michael Chen" loading="lazy">
               </div>
               <div class="member-info">
-                <h4>Michael Chen</h4>
+                <h4>Takahiko Nomoto</h4>
                 <span>Chief Technology Officer</span>
-                <p>Mauris blandit aliquet elit eget tincidunt nibh pulvinar rutrum tellus ac blandit elit eget tincidunt mauris.</p>
+                <p>An experienced leader who guides the organization in pursuing innovation and excellence. He delivers transformative solutions at the intersection of technology and business.</p>
                 <div class="social">
                   <a href="#"><i class="bi bi-twitter-x"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
@@ -743,13 +935,14 @@
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="team-member">
+              
               <div class="member-img">
                 <img src="assets/img/person/person-f-3.webp" class="img-fluid" alt="Emily Rodriguez" loading="lazy">
               </div>
               <div class="member-info">
-                <h4>Emily Rodriguez</h4>
+                <h4>Thao Nippon</h4>
                 <span>Creative Director</span>
-                <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae donec velit neque auctor.</p>
+                <p>Specializes in visual storytelling to build brand identity. She skillfully integrates the latest design trends to create intuitive and engaging experiences that resonate with users.</p>
                 <div class="social">
                   <a href="#"><i class="bi bi-twitter-x"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
@@ -761,13 +954,14 @@
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
             <div class="team-member">
+              
               <div class="member-img">
                 <img src="assets/img/person/person-m-7.webp" class="img-fluid" alt="David Thompson" loading="lazy">
               </div>
               <div class="member-info">
-                <h4>David Thompson</h4>
-                <span>Operations Manager</span>
-                <p>Curabitur arcu erat accumsan id imperdiet et porttitor at sem nulla facilisi mauris sit amet massa vitae tortor.</p>
+                <h4>Hai Dang</h4>
+                <span>Head of Operations</span>
+                <p>A specialist in building and optimizing efficient business processes. From resource management to improving team performance, he creates a reliable foundation for achieving goals.</p>
                 <div class="social">
                   <a href="#"><i class="bi bi-twitter-x"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
@@ -783,284 +977,121 @@
 
     </section><!-- /Team Section -->
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section">
+    
+  <!-- Floating Contact Button -->
+<button id="contactToggleBtn" class="floating-contact-btn">
+  <i class="bi bi-chat-dots-fill"></i>
+</button>
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <span class="subtitle">Testimonials</span>
-        <h2>What They Say About Us</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
-      </div><!-- End Section Title -->
+<!-- Contact Popup -->
+<div id="contactPopup" class="contact-popup">
+  <div class="contact-popup-content">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <!-- Close Button -->
+    <button class="close-popup" id="closePopup">
+      <i class="bi bi-x-lg"></i>
+    </button>
 
-        <div class="testimonial-slider swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 4000
-              },
-              "slidesPerView": 1,
-              "spaceBetween": 30,
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              },
-              "breakpoints": {
-                "768": {
-                  "slidesPerView": 2
-                },
-                "1200": {
-                  "slidesPerView": 3
-                }
-              }
-            }
-          </script>
-
-          <div class="swiper-wrapper">
-
-            <!-- Testimonial Slide 1 -->
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="200">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-12.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit sed eiusmod tempor.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Jessica Martinez</h5>
-                  <span>UX Designer</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 2 -->
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="300">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-m-8.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>David Rodriguez</h5>
-                  <span>Software Engineer</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 3 -->
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="400">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-6.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Amanda Wilson</h5>
-                  <span>Creative Director</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 4 -->
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="500">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-m-12.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Ryan Thompson</h5>
-                  <span>Business Analyst</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 5 -->
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="600">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-10.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Rachel Chen</h5>
-                  <span>Project Manager</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Testimonial Slide -->
-
-          </div>
-
-          <div class="swiper-navigation">
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-    <!-- Contact Section -->
+    <!-- Contact Form -->
     <section id="contact" class="contact section light-background">
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <span class="subtitle">Contact</span>
+
+      <div class="container section-title">
+        <span class="subtitle">Contact Us</span>
         <h2>Get in Touch</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
-      </div><!-- End Section Title -->
+        <p>
+          Please feel free to contact us first.<br>
+          We provide free support from clarifying your operational needs to proposing the best plan.
+          You can start with small tasks right away.<br>
+          We will get back to you within 24–48 hours.
+        </p> 
+      </div>
 
       <div class="container">
         <div class="row gy-4">
-          <div class="col-lg-5">
 
-            <div class="info-item">
-              <div class="info-icon">
-                <i class="bi bi-chat-dots"></i>
-              </div>
-              <div class="info-content">
-                <h4>Let's Talk</h4>
-                <p>Let's discuss your vision and explore how we can make it a reality together.</p>
-              </div>
-            </div>
+          <div class="col-lg-12">
 
-            <div class="contact-details">
-
-              <div class="detail-item">
-                <div class="detail-icon">
-                  <i class="bi bi-envelope-open"></i>
-                </div>
-                <div class="detail-content">
-                  <span class="detail-label">Email Us</span>
-                  <span class="detail-value">contact@example.com</span>
-                </div>
-              </div>
-
-              <div class="detail-item">
-                <div class="detail-icon">
-                  <i class="bi bi-telephone-outbound"></i>
-                </div>
-                <div class="detail-content">
-                  <span class="detail-label">Call Us</span>
-                  <span class="detail-value">+1 (555) 432-8976</span>
-                </div>
-              </div>
-
-              <div class="detail-item">
-                <div class="detail-icon">
-                  <i class="bi bi-geo-alt-fill"></i>
-                </div>
-                <div class="detail-content">
-                  <span class="detail-label">Visit Us</span>
-                  <span class="detail-value">547 Madison Avenue<br>New York, NY 10022</span>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="col-lg-7">
             <div class="form-wrapper">
               <div class="form-header">
-                <h3>Send Message</h3>
+                <h3>Send a Message</h3>
               </div>
 
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form action="form-mail/send_email.php" method="post" class="php-email-form">
 
                 <div class="row">
                   <div class="col-md-6">
                     <div class="form-group">
                       <label>Full Name</label>
-                      <input type="text" name="name" required="">
+                      <input type="text" name="name" required>
                     </div>
                   </div>
+
                   <div class="col-md-6">
                     <div class="form-group">
                       <label>Email Address</label>
-                      <input type="email" name="email" required="">
+                      <input type="email" name="email" required>
                     </div>
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label>Subject</label>
-                  <input type="text" name="subject" required="">
+                  <input type="text" name="subject" required>
                 </div>
 
                 <div class="form-group">
                   <label for="projectMessage">Message</label>
-                  <textarea name="message" id="projectMessage" rows="5" required=""></textarea>
+                  <textarea name="message" id="projectMessage" rows="5" required></textarea>
+                </div>
+
+                <!-- Preferred date/time for contact -->
+                <div class="form-group">
+                  <label>Preferred date/time (optional)</label>
+                  <div class="row g-2">
+                    <div class="col-md-5">
+                      <input type="date" id="preferredDate" class="form-control" placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="col-md-3">
+                      <select id="preferredHour" class="form-control">
+                        <option value="">Hour</option>
+                        <option value="01">01</option>
+                        <option value="02">02</option>
+                        <option value="03">03</option>
+                        <option value="04">04</option>
+                        <option value="05">05</option>
+                        <option value="06">06</option>
+                        <option value="07">07</option>
+                        <option value="08">08</option>
+                        <option value="09">09</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <select id="preferredMinute" class="form-control">
+                        <option value="00">00</option>
+                        <option value="15">15</option>
+                        <option value="30">30</option>
+                        <option value="45">45</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <select id="preferredPeriod" class="form-control">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <input type="hidden" id="preferredDatetime" name="preferred_datetime">
                 </div>
 
                 <div class="my-3">
                   <div class="loading">Loading</div>
                   <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <div class="sent-message">
+                    We will respond within 24–48 hours.
+                  </div>
                 </div>
 
                 <button type="submit" class="submit-btn">
@@ -1077,7 +1108,10 @@
         </div>
       </div>
 
-    </section><!-- /Contact Section -->
+    </section>
+
+  </div>
+</div>
 
   </main>
 
@@ -1086,60 +1120,59 @@
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index-en.html" class="logo d-flex align-items-center">
+          <a href="index.html" class="logo d-flex align-items-center">
             <span class="sitename">Axis</span>
           </a>
-          <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta donna mare fermentum iaculis eu non diam phasellus.</p>
+          <p>Axis operates from Japan and Vietnam to provide BPO services that streamline operations for small businesses and startups. By combining Japanese-speaking teams with AI, we deliver both quality and speed.</p>
           <div class="social-links d-flex mt-4">
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href=""><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
         <div class="col-lg-2 col-6 footer-links">
-          <h4>Useful Links</h4>
+          <h4>Useful</h4>
           <ul>
             <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-6 footer-links">
-          <h4>Our Services</h4>
+          <h4>Services</h4>
           <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
+            <li><a href="#">BPO Services</a></li>
+            <li><a href="#">Sales Support</a></li>
+            <li><a href="#">AI Utilization Support</a></li>
+            <li><a href="#">Recruitment Support</a></li>
+            <li><a href="#">Data Analysis & Organization</a></li>
           </ul>
         </div>
 
         <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Contact Us</h4>
-          <p>A108 Adam Street</p>
-          <p>New York, NY 535022</p>
-          <p>United States</p>
-          <p class="mt-4"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-          <p><strong>Email:</strong> <span>info@example.com</span></p>
+          <h4>Contact</h4>
+          <p>1-1-1 Marunouchi, Chiyoda-ku, Tokyo 100-0001</p>
+          <p>Japan</p>
+          <p class="mt-4"><strong>Phone:</strong> <span>+81 (3) 1234-5678</span></p>
+          <p><strong>Email:</strong> <span>contact@axis-bpo.jp</span></p>
         </div>
 
       </div>
     </div>
 
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Axis</strong> <span>All Rights Reserved</span></p>
+      <p>© <span>2026</span> <strong class="px-1 sitename">Axis</strong> <span>All Rights Reserved</span></p>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
         <!-- You can delete the links only if you've purchased the pro version. -->
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a> | Built by Axis
       </div>
     </div>
 
